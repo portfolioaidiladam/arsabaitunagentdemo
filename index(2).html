@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsa Baitun — Sewa Apartemen Meikarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --bg-card: #ffffff;
+    --ink: #1a1816;
+    --ink-soft: #6b645c;
+    --ink-faint: #a8a098;
+    --accent: #c4633f;
+    --accent-soft: #e8d5c4;
+    --line: #e8e2d8;
+    --success: #5a7d4f;
+    --warning: #b8862a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .logo span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .hero-meta::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* Listings */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding-bottom: 80px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(26, 24, 22, 0.15);
+    border-color: var(--line);
+  }
+
+  .card-image {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #d4c5b4, #b8a591);
+    overflow: hidden;
+  }
+
+  /* Watermark overlay */
+  .watermark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .watermark-text {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.35);
+    font-style: italic;
+    transform: rotate(-15deg);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.05em;
+  }
+
+  .watermark-corner {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.9);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Mock photo styles */
+  .photo-1 { background: linear-gradient(135deg, #c8a882, #8b6f47); }
+  .photo-2 { background: linear-gradient(135deg, #a8b5a3, #6b8068); }
+  .photo-3 { background: linear-gradient(135deg, #b8a591, #8a7560); }
+  .photo-4 { background: linear-gradient(160deg, #d4b896, #a08660); }
+  .photo-5 { background: linear-gradient(135deg, #9eaab0, #5e6d75); }
+  .photo-6 { background: linear-gradient(135deg, #c4a896, #8b6a52); }
+
+  .photo-1::after, .photo-2::after, .photo-3::after,
+  .photo-4::after, .photo-5::after, .photo-6::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,255,255,0.15), transparent 50%),
+      radial-gradient(circle at 70% 60%, rgba(0,0,0,0.1), transparent 50%);
+  }
+
+  .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-faint);
+    font-size: 12px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card-location svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .card-details {
+    display: flex;
+    gap: 16px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card-details span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .price {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .price-period {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-survey {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .btn-survey:hover {
+    background: var(--accent);
+    transform: scale(1.02);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 24, 22, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+    animation: fadeIn 0.2s;
+  }
+
+  .modal-backdrop.active { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--bg-card);
+    border-radius: 20px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: var(--line); }
+
+  .modal-eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .modal-body {
+    padding: 24px 28px;
+  }
+
+  .info-banner {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #6b3a1f;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .info-banner svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .date-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .date-option {
+    padding: 12px 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: inherit;
+    font-size: 12px;
+  }
+
+  .date-option:hover {
+    border-color: var(--ink-soft);
+  }
+
+  .date-option.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .date-day {
+    font-weight: 600;
+    font-size: 16px;
+    font-family: 'Fraunces', serif;
+  }
+
+  .date-month {
+    color: var(--ink-soft);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10px;
+  }
+
+  .date-option.selected .date-month { color: var(--accent); }
+
+  .fee-box {
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .fee-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .fee-amount {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .fee-note {
+    font-size: 11px;
+    color: var(--success);
+    margin-top: 4px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  /* Success state */
+  .success-state {
+    text-align: center;
+    padding: 40px 28px;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--success);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+  }
+
+  .success-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .success-text {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .timeline {
+    text-align: left;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+
+  .timeline-step {
+    width: 24px;
+    height: 24px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+
+  .timeline-content strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .timeline-content span {
+    color: var(--ink-soft);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 13px;
+  }
+
+  footer .logo {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Demo banner */
+  .demo-banner {
+    background: var(--warning);
+    color: white;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero { padding: 50px 0 40px; }
+    .hero h1 { font-size: 36px; }
+    .listings { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO — Phase 1 MVP · arsabaitun.aidiladam.com</div>
+
+<header>
+  <div class="container nav">
+    <div class="logo">Arsa<span>baitun</span></div>
+    <nav class="nav-links">
+      <a href="#listings">Unit Tersedia</a>
+      <a href="#about">Tentang</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-meta">Khusus Apartemen Meikarta</div>
+    <h1>Hunian sementara, <em>terasa rumah.</em></h1>
+    <p>Sewa apartemen Meikarta dengan proses transparan. Survey didampingi, pembayaran aman, langsung ke pemilik unit.</p>
+  </div>
+</section>
+
+<section id="listings">
+  <div class="container">
+    <h2 class="section-title">Unit Tersedia</h2>
+    <p class="section-sub">6 unit aktif · Update terakhir hari ini</p>
+
+    <div class="listings">
+      <!-- Card 1 -->
+      <div class="card" onclick="openModal('Studio Premium · Tower Cendana', 'Rp 4.500.000', 'bulanan')">
+        <div class="card-image photo-1">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">Studio</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Cendana
+          </div>
+          <h3 class="card-title">Studio Premium Furnish</h3>
+          <div class="card-details">
+            <span>📐 24m²</span>
+            <span>🛏 1 BR</span>
+            <span>✨ Full furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 4.500.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="openModal('1BR Cozy · Tower Akasia', 'Rp 5.200.000', 'bulanan')">
+        <div class="card-image photo-2">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">1 BR</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Akasia
+          </div>
+          <h3 class="card-title">1BR Cozy dengan View Taman</h3>
+          <div class="card-details">
+            <span>📐 32m²</span>
+            <span>🛏 1 BR</span>
+            <span>✨ Semi furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 5.200.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="openModal('Studio Minimalis · Tower Bougenville', 'Rp 3.800.000', 'bulanan')">
+        <div class="card-image photo-3">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">Studio</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Bougenville
+          </div>
+          <h3 class="card-title">Studio Minimalis Modern</h3>
+          <div class="card-details">
+            <span>📐 22m²</span>
+            <span>🛏 Studio</span>
+            <span>✨ Full furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 3.800.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card" onclick="openModal('2BR Family · Tower Dahlia', 'Rp 7.500.000', 'bulanan')">
+        <div class="card-image photo-4">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">2 BR</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Dahlia
+          </div>
+          <h3 class="card-title">2BR Family Friendly</h3>
+          <div class="card-details">
+            <span>📐 45m²</span>
+            <span>🛏 2 BR</span>
+            <span>✨ Full furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 7.500.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card" onclick="openModal('Studio Eksekutif · Tower Cendana', 'Rp 4.800.000', 'bulanan')">
+        <div class="card-image photo-5">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">Studio</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Cendana
+          </div>
+          <h3 class="card-title">Studio Eksekutif High Floor</h3>
+          <div class="card-details">
+            <span>📐 26m²</span>
+            <span>🛏 Studio</span>
+            <span>✨ Full furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 4.800.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card" onclick="openModal('1BR Premium · Tower Edelweis', 'Rp 6.000.000', 'bulanan')">
+        <div class="card-image photo-6">
+          <div class="watermark"><div class="watermark-text">arsabaitun.aidiladam.com</div></div>
+          <div class="watermark-corner">arsabaitun.aidiladam.com</div>
+          <div class="badge">1 BR</div>
+        </div>
+        <div class="card-body">
+          <div class="card-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Meikarta · Tower Edelweis
+          </div>
+          <h3 class="card-title">1BR Premium dengan Balkon</h3>
+          <div class="card-details">
+            <span>📐 36m²</span>
+            <span>🛏 1 BR</span>
+            <span>✨ Full furnish</span>
+          </div>
+          <div class="card-footer">
+            <div>
+              <div class="price">Rp 6.000.000<span class="price-period">/bulan</span></div>
+            </div>
+            <button class="btn-survey">Request Survey</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal: Survey Request -->
+<div class="modal-backdrop" id="surveyModal">
+  <div class="modal">
+    <div id="formView">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-eyebrow" id="modalEyebrow">Request Survey</div>
+        <div class="modal-title" id="modalTitle">Studio Premium · Tower Cendana</div>
+      </div>
+      <div class="modal-body">
+        <div class="info-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>Alamat unit detail (nomor lantai & unit) akan diberikan setelah survey fee dibayar. Survey fee menjadi diskon kalau Anda jadi booking.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Nama Anda">
+        </div>
+
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" placeholder="08xx-xxxx-xxxx">
+        </div>
+
+        <div class="form-group">
+          <label>Pilih Tanggal Survey (3 opsi)</label>
+          <div class="date-grid">
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">24</div>
+              <div class="date-month">Mei</div>
+            </button>
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">25</div>
+              <div class="date-month">Mei</div>
+            </button>
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">26</div>
+              <div class="date-month">Mei</div>
+            </button>
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">27</div>
+              <div class="date-month">Mei</div>
+            </button>
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">28</div>
+              <div class="date-month">Mei</div>
+            </button>
+            <button class="date-option" onclick="selectDate(this)">
+              <div class="date-day">29</div>
+              <div class="date-month">Mei</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tujuan Sewa</label>
+          <select>
+            <option>Pribadi / Tinggal sendiri</option>
+            <option>Keluarga</option>
+            <option>Karyawan / Dinas kantor</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Rencana Durasi Sewa</label>
+          <select>
+            <option>1-3 bulan</option>
+            <option>3-6 bulan</option>
+            <option>6-12 bulan</option>
+            <option>Lebih dari 1 tahun</option>
+          </select>
+        </div>
+
+        <div class="fee-box">
+          <div>
+            <div class="fee-label">Survey Fee</div>
+            <div class="fee-note">✓ Refundable sebagai diskon kalau booking</div>
+          </div>
+          <div class="fee-amount">Rp 75.000</div>
+        </div>
+
+        <button class="btn-primary" onclick="submitSurvey()">Bayar & Submit Request</button>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div id="successView" style="display: none;">
+      <div class="modal-header">
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="success-state">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Request Terkirim!</div>
+        <div class="success-text">Kami akan hubungi Anda via WhatsApp dalam 1-2 jam untuk konfirmasi jadwal survey.</div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-step">1</div>
+            <div class="timeline-content">
+              <strong>Konfirmasi via WhatsApp (1-2 jam)</strong>
+              <span>Kami konfirmasi unit available & finalisasi slot survey</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">2</div>
+            <div class="timeline-content">
+              <strong>Datang ke Meikarta sesuai jadwal</strong>
+              <span>Meeting point: Lobby tower (info detail via WA)</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">3</div>
+            <div class="timeline-content">
+              <strong>Survey unit didampingi tim kami</strong>
+              <span>Cek kondisi, tanya-jawab, lihat fasilitas</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-step">4</div>
+            <div class="timeline-content">
+              <strong>Kalau cocok → lanjut booking</strong>
+              <span>Survey fee jadi diskon. Pembayaran via platform.</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="closeModal()">Selesai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="logo">Arsa<span>baitun</span></div>
+    <div>Platform sewa apartemen Meikarta · Dikelola oleh Aidil Adam</div>
+    <div style="margin-top: 8px; font-size: 11px;">© 2026 · arsabaitun.aidiladam.com</div>
+  </div>
+</footer>
+
+<script>
+  function openModal(title, price, period) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('surveyModal').classList.add('active');
+    document.getElementById('formView').style.display = 'block';
+    document.getElementById('successView').style.display = 'none';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('surveyModal').classList.remove('active');
+    document.body.style.overflow = '';
+    // Reset date selections
+    document.querySelectorAll('.date-option').forEach(d => d.classList.remove('selected'));
+  }
+
+  function selectDate(el) {
+    const selected = document.querySelectorAll('.date-option.selected');
+    if (selected.length >= 3 && !el.classList.contains('selected')) {
+      alert('Maksimal 3 opsi tanggal');
+      return;
+    }
+    el.classList.toggle('selected');
+  }
+
+  function submitSurvey() {
+    // Mock submit
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').style.display = 'block';
+  }
+
+  // Close on backdrop click
+  document.getElementById('surveyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
